@@ -21,7 +21,16 @@ namespace SalesStockAnalyzer
             var xmlHandler = new XmlHandler();
             var doc = xmlHandler.ReadXml(configurationHandler.XmlFilePath);
             var xml = xmlHandler.XmlDeserializer(doc);
-            Console.WriteLine(xml.Products.First().Name);
+            foreach(var product in xml.Products){
+                Console.WriteLine($"ID: {product.Id}");
+                Console.WriteLine($"Name: {product.Name}");
+                Console.WriteLine($"Description: {product.Details.Description}");
+                Console.WriteLine($"Price: {product.Details.Price}");
+                Console.WriteLine($"In Stock: {product.SalesInformation.InStockQuantity}");
+                Console.WriteLine($"Sold: {product.SalesInformation.SoldQuantity}");
+                Console.WriteLine($"Modification Date: {product.ModificationDate}");
+                Console.WriteLine("-------------------------------");
+            }
         }
     }
 }

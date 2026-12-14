@@ -1,4 +1,5 @@
 ﻿using SalesStockAnalyzer.Models;
+using System.Globalization;
 using System.Xml.Linq;
 
 namespace SalesStockAnalyzer.Handlers
@@ -19,8 +20,25 @@ namespace SalesStockAnalyzer.Handlers
                 var product = new ProductModel 
                 { 
                     Id = (int)element.Attribute("id"), 
-                    Name = (string)element.Element("Name")
+                    Name = (string)element.Element("Name"),
+                    Details = new DetailsModel
+                    {
+                        Description = (string)element.Element("Details")?
+                                            .Element("Description"),
 
+                        Price = (double)element.Element("Details")?
+                                        .Element("Price")
+                    },
+                    SalesInformation = new SalesInformationModel
+                    {
+                        InStockQuantity = (int)element.Element("SalesInformation")?
+                                               .Element("InStockQuantity"),
+
+                        SoldQuantity = (int)element.Element("SalesInformation")?
+                                            .Element("SoldQuantity")
+                    },
+
+                    ModificationDate = DateTime.ParseExact((string)element.Element("ModificationDate")!,"yyyyMMdd'T'HHmmss",CultureInfo.InvariantCulture)
                 };
 
                 products.Products.Add(product);
